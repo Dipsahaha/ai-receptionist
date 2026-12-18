@@ -1,4 +1,4 @@
-const FIVERR = process.env.NEXT_PUBLIC_FIVERR_URL || "https://www.fiverr.com/"; // [TODO] set Dip's gig URL
+const FIVERR = process.env.NEXT_PUBLIC_FIVERR_URL || "https://www.fiverr.com/dipsaha2002";
 
 export function DemoBar() {
   return (

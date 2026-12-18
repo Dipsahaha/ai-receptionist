@@ -1,4 +1,5 @@
 "use client";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { chunks, clinic, suggestedQuestions } from "../content/clinic";
 import { saveChat, type Chat } from "../lib/store";
@@ -19,6 +20,8 @@ export function ChatWidget() {
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [live, setLive] = useState<boolean | null>(null);
+  const path = usePathname();
+  const [heroSeen, setHeroSeen] = useState(false);
   const chatId = useRef(`chat-${Date.now()}`);
   const started = useRef(Date.now());
   const logRef = useRef<HTMLDivElement>(null);
@@ -77,6 +80,15 @@ export function ChatWidget() {
     return () => window.removeEventListener(OPEN_EVENT, h);
   }, [send]);
 
+  // Hide the launcher while the hero example is on screen so the two never overlap.
+  useEffect(() => {
+    const el = document.getElementById("hero-chat");
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setHeroSeen(e.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, [path]);
+
   useEffect(() => {
     if (!open) return;
     fetch("/api/chat").then((r) => r.json()).then((d) => setLive(d.live)).catch(() => {});
@@ -97,7 +109,7 @@ export function ChatWidget() {
 
   return (
     <>
-      {!open && (
+      {!open && !(heroSeen && path === "/") && path !== "/dashboard" && (
         <button
           ref={launcher}
           onClick={() => setOpen(true)}
@@ -165,7 +177,7 @@ export function ChatWidget() {
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
                 placeholder="Ask about hours, prices, booking"
-                className="field !h-12 !min-h-0 flex-1 resize-none !py-[11px]"
+                className="field !h-12 !min-h-0 flex-1 resize-none overflow-hidden !py-[11px]"
               />
               <button type="submit" disabled={busy || !input.trim()} className="btn btn-primary !px-4" aria-label="Send message">
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>

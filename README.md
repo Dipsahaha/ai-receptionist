@@ -72,7 +72,7 @@ Environment variables, all optional:
 |---|---|
 | `GEMINI_API_KEY` | Turns on live Gemini answers and reply emails. Server only. |
 | `N8N_WEBHOOK_URL` | Also posts each lead to your n8n webhook. |
-| `NEXT_PUBLIC_FIVERR_URL` | Link in the demo bar. |
+| `NEXT_PUBLIC_FIVERR_URL` | Overrides the demo bar link (default is my Fiverr profile). |
 
 ## The n8n workflow
 
@@ -98,4 +98,4 @@ The design rules are in [DESIGN.md](DESIGN.md): colors, type, spacing, component
 
 Calendar booking (Google Calendar or Cal.com), a real inbox for the owner, SMS replies, and analytics on which questions the bot could not answer.
 
-Want something like this for your business? I build sites, chatbots and n8n automations. [Fiverr link TODO]
+Want something like this for your business? I build sites, chatbots and n8n automations. [My Fiverr profile](https://www.fiverr.com/dipsaha2002).

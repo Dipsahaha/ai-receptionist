@@ -36,7 +36,7 @@ export function HeroChat() {
   }, []);
 
   return (
-    <div className="rounded-[12px] border border-line bg-surface p-5 shadow-[0_16px_48px_rgba(22,35,31,0.14)] md:p-6" aria-label="Example conversation with the receptionist" role="group">
+    <div id="hero-chat" className="rounded-[12px] border border-line bg-surface p-5 shadow-[0_16px_48px_rgba(22,35,31,0.14)] md:p-6" aria-label="Example conversation with the receptionist" role="group">
       <div className="mb-4 flex items-center justify-between">
         <p className="label">Live example</p>
         <span className="flex items-center gap-2 text-xs font-semibold text-accent-deep"><span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />Receptionist</span>

@@ -4,7 +4,7 @@ import { chunks, clinic, type Chunk } from "../content/clinic";
 const GENERIC = new Set([
   "how", "much", "do", "does", "when", "where", "who", "what", "time", "pay", "find", "list", "new", "first", "call", "late",
   "move", "plan", "plans", "card", "cash", "age", "id", "scan", "safe", "safety", "visit", "price", "cost", "costs", "fee",
-  "charge", "today", "tomorrow", "number", "exam", "monthly", "interest", "clear", "white", "park", "car", "step", "access",
+  "charge", "today", "tomorrow", "number", "exam", "monthly", "interest", "clear", "white", "park", "step", "access",
   "ground", "bill", "claim", "claims", "cover", "covered", "coverage", "parent", "son", "daughter", "pain", "painful", "ache",
   "lost", "broken", "after", "weekend", "evening", "offer", "monday", "tuesday", "wednesday", "thursday", "friday",
 ]);
@@ -29,17 +29,28 @@ const tokens = (s: string) =>
 
 export type Retrieved = { chunk: Chunk; score: number; specific: number };
 
+// Words that match clinic content but also show up in off topic questions ("bitcoin price").
+const WEAK = new Set(["price", "prices", "pricing", "cost", "costs", "services", "treatments", "menu", "list", "offer", "fee", "charge"]);
+const vocab = new Set<string>([...GENERIC, ...chunks.flatMap((c) => c.keywords.flatMap((k) => [k, norm(k)]))]);
+
 export function retrieve(question: string, limit = 4): Retrieved[] {
-  const q = new Set(tokens(question).flatMap((w) => [w, norm(w)]));
+  const toks = tokens(question);
+  const q = new Set(toks.flatMap((w) => [w, norm(w)]));
+  // A question with words the clinic file has never heard of can only match on strong words.
+  const unknown = toks.some((w) => !vocab.has(w) && !vocab.has(norm(w)) && !DOMAIN.has(w) && !DOMAIN.has(norm(w)));
   const scored = chunks.map((chunk) => {
     let specific = 0;
+    let strong = 0;
     let generic = 0;
     for (const k of chunk.keywords) {
       if (!q.has(k) && !q.has(norm(k))) continue;
       if (GENERIC.has(k)) generic++;
-      else specific++;
+      else {
+        specific++;
+        if (!WEAK.has(k)) strong++;
+      }
     }
-    return { chunk, specific, score: specific * 2 + generic * 0.5 };
+    return { chunk, specific: unknown && strong === 0 ? 0 : specific, score: specific * 2 + generic * 0.5 };
   });
   return scored.filter((r) => r.specific > 0).sort((a, b) => b.score - a.score).slice(0, limit);
 }

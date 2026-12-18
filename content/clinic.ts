@@ -63,7 +63,7 @@ const faqKeywords: Record<string, string[]> = {
   "emergency-policy": ["emergency", "urgent", "pain", "toothache", "after", "hours", "weekend", "broken", "swollen"],
   "kids-policy": ["kids", "child", "children", "son", "daughter", "age", "toddler", "parent"],
   anxiety: ["nervous", "anxious", "anxiety", "scared", "afraid", "fear", "phobia", "worried", "sedation", "gentle"],
-  parking: ["parking", "park", "car", "accessible", "wheelchair", "step", "stairs", "disabled", "access", "ground"],
+  parking: ["parking", "park", "accessible", "wheelchair", "step", "stairs", "disabled", "access", "ground"],
   "x-rays": ["xray", "xrays", "radiation", "safe", "safety", "scan"],
 };
 
