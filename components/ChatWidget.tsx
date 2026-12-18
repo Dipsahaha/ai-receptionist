@@ -139,8 +139,8 @@ export function ChatWidget() {
           </header>
 
           {live === false && (
-            <p className="border-b border-line bg-alert-soft px-5 py-3 text-[13px] leading-5 text-alert" role="status">
-              <strong>Demo key missing.</strong> No Gemini key is set on this server, so answers come straight from the clinic file without the model.
+            <p className="border-b border-line bg-paper px-5 py-3 text-[13px] leading-5 text-muted" role="status">
+              <strong className="text-ink">Demo mode.</strong> Answers come straight from the clinic file. A live setup adds Gemini on top.
             </p>
           )}
 

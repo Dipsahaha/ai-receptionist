@@ -2,6 +2,8 @@
 
 A demo I built to show one thing: a small business site, a chatbot and an automation that all work from the same facts.
 
+Live demo: https://ai-receptionist-one-phi.vercel.app
+
 Harbor Dental is a made up clinic. The staff and the photos are fictional and AI generated. This is a portfolio project I built, not client work.
 
 ![Home page at 1280 wide](docs/desktop-home.png)
@@ -43,7 +45,7 @@ Visitor -> Next.js site + chat panel
 
 - `content/clinic.ts` holds hours, prices, team and FAQ. The pages render it and the chatbot answers from it. Change a price once and everything agrees.
 - Before any model call, code decides if the question is about the clinic. Off topic questions and prompt injection attempts are refused by code. If the topic is the clinic but nothing matches, it answers "I do not know" with the phone number. Only grounded questions reach Gemini, and only with the matching lines.
-- Without a Gemini key the app still runs. The chat shows a "Demo key missing" notice and answers straight from the clinic file, so you can try everything.
+- Without a Gemini key the app still runs. The chat shows a "Demo mode" notice and answers straight from the clinic file, so you can try everything.
 - Leads and chats are saved in your browser (localStorage). There is no database and no visitor data on a server.
 
 ## Safety
